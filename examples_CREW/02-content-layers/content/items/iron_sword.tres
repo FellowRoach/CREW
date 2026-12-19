@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CREWExampleModItem" load_steps=2 format=3]
+
+[ext_resource type="Script" uid="uid://nfgjo6fjgj5w" path="res://examples_CREW/02-content-layers/definitions/crew_example_mod_item.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"sword"
+display_name = &"Iron Sword"
+price = 50
+tags = [&"weapon", &"metal"]

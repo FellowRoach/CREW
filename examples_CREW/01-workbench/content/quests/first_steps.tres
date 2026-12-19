@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CREWExampleQuest" format=3 uid="uid://7q1euipctuv1"]
+
+[ext_resource type="Script" uid="uid://dx16560ww8744" path="res://examples_CREW/01-workbench/definitions/crew_example_quest.gd" id="1_quest"]
+[ext_resource type="Resource" uid="uid://bpko4lwy20d0q" path="res://examples_CREW/01-workbench/content/upgrades/flame_edge.tres" id="2_upgrade"]
+
+[resource]
+script = ExtResource("1_quest")
+id = &"first_steps"
+title = &"First Steps"
+summary = "Learn the basics of the content workbench."
+recommended_level = 1
+repeatable = true
+rewards = Array[StringName]([&"flame_edge"])
+featured_upgrade = ExtResource("2_upgrade")
+reward_upgrade_id = &"flame_edge"

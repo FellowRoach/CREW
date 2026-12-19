@@ -1,0 +1,144 @@
+[gd_scene format=3 uid="uid://c88y8ttm7mj0k"]
+
+[ext_resource type="Script" uid="uid://p48t7iophxyv" path="res://addons/crew/editor/shared/where_expression/where_expression_group.gd" id="1_group"]
+[ext_resource type="PackedScene" uid="uid://ia5mevxjf2us" path="res://addons/crew/editor/pages/query_graph/components/where_expression/where_condition_row.tscn" id="2_condition"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_group"]
+bg_color = Color(0.12, 0.13, 0.15, 0.45)
+border_width_left = 2
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.32, 0.38, 0.48, 0.8)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="WhereExpressionGroup" type="PanelContainer" unique_id=1969722340]
+custom_minimum_size = Vector2(0, 42)
+theme_override_styles/panel = SubResource("StyleBoxFlat_group")
+script = ExtResource("1_group")
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=1590725895]
+layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="Layout" type="VBoxContainer" parent="Margin" unique_id=1067319483]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Header" type="HBoxContainer" parent="Margin/Layout" unique_id=1557714154]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="FirstMarker" type="Label" parent="Margin/Layout/Header" unique_id=455572128]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(42, 0)
+layout_mode = 2
+tooltip_text = "Pick property → operator → value"
+mouse_filter = 0
+text = "IF"
+vertical_alignment = 1
+
+[node name="Connector" type="OptionButton" parent="Margin/Layout/Header" unique_id=2024037738]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(58, 0)
+layout_mode = 2
+selected = 0
+item_count = 2
+popup/item_0/text = "AND"
+popup/item_0/id = 0
+popup/item_1/text = "OR"
+popup/item_1/id = 1
+
+[node name="Collapse" type="Button" parent="Margin/Layout/Header" unique_id=20851612]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+tooltip_text = "Collapse group"
+text = "▼"
+flat = true
+
+[node name="GroupLabel" type="Label" parent="Margin/Layout/Header" unique_id=1590964684]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.76, 0.84, 1)
+text = "GROUP"
+vertical_alignment = 1
+
+[node name="Invert" type="CheckButton" parent="Margin/Layout/Header" unique_id=19672593]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(52, 0)
+layout_mode = 2
+tooltip_text = "Invert this entire group"
+text = "NOT"
+
+[node name="Summary" type="Label" parent="Margin/Layout/Header" unique_id=2088810392]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.62, 0.67, 0.74, 1)
+text = "(<group summary>)"
+text_overrun_behavior = 3
+
+[node name="HeaderSpacer" type="Control" parent="Margin/Layout/Header" unique_id=1246931925]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MoveUp" type="Button" parent="Margin/Layout/Header" unique_id=436749904]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+tooltip_text = "Move group up"
+text = "↑"
+
+[node name="MoveDown" type="Button" parent="Margin/Layout/Header" unique_id=1600500005]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+tooltip_text = "Move group down"
+text = "↓"
+
+[node name="Remove" type="Button" parent="Margin/Layout/Header" unique_id=1741627741]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+tooltip_text = "Remove group"
+text = "×"
+
+[node name="Body" type="VBoxContainer" parent="Margin/Layout" unique_id=927032379]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Items" type="VBoxContainer" parent="Margin/Layout/Body" unique_id=1785925248]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="PreviewCondition" parent="Margin/Layout/Body/Items" unique_id=1890317211 instance=ExtResource("2_condition")]
+layout_mode = 2
+
+[node name="Actions" type="HBoxContainer" parent="Margin/Layout/Body" unique_id=201183102]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="AddCondition" type="Button" parent="Margin/Layout/Body/Actions" unique_id=2083913470]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 28)
+layout_mode = 2
+tooltip_text = "Append a condition to this group"
+text = "+  Condition"
+
+[node name="AddGroup" type="Button" parent="Margin/Layout/Body/Actions" unique_id=719786558]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(108, 28)
+layout_mode = 2
+tooltip_text = "Add a nested precedence group"
+text = "+  Group"

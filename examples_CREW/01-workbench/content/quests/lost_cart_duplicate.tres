@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CREWExampleQuest" format=3 uid="uid://c3wlostcart02"]
+
+[ext_resource type="Script" uid="uid://dx16560ww8744" path="res://examples_CREW/01-workbench/definitions/crew_example_quest.gd" id="1_quest"]
+[ext_resource type="Resource" uid="uid://bpko4lwy20d0q" path="res://examples_CREW/01-workbench/content/upgrades/flame_edge.tres" id="2_upgrade"]
+
+[resource]
+script = ExtResource("1_quest")
+id = &"lost_cart"
+title = &"Lost Cart (duplicate identity)"
+summary = "This row intentionally duplicates the Lost Cart identity."
+recommended_level = 8
+rewards = Array[StringName]([&"flame_edge"])
+featured_upgrade = ExtResource("2_upgrade")
+reward_upgrade_id = &"flame_edge"

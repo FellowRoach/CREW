@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://dq87xy1prf1be"]
+
+[ext_resource type="Script" uid="uid://bnyp8h11p2ael" path="res://addons/crew/editor/pages/resources/crew_resource_workbench.gd" id="1_workbench"]
+[ext_resource type="PackedScene" uid="uid://ch706h6qq22or" path="res://addons/crew/editor/pages/resources/resource_types/crew_resource_type_list.tscn" id="4_types"]
+[ext_resource type="PackedScene" uid="uid://dag2ka8b74p2t" path="res://addons/crew/editor/pages/resources/data_table/crew_resource_definition_panel.tscn" id="5_definitions"]
+[ext_resource type="PackedScene" path="res://addons/crew/editor/pages/resources/source_setup/crew_resource_source_setup_panel.tscn" id="8_setup"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_3wx5u"]
+color = Color(0, 0, 0, 0.26666668)
+grow_begin = -6.0
+grow_end = -6.0
+vertical = true
+
+[node name="CREWResourceWorkbench" type="Control" unique_id=898286620]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_workbench")
+
+[node name="Layout" type="VBoxContainer" parent="." unique_id=1893472534]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 4
+
+[node name="SourceSetup" parent="Layout" unique_id=443307956 instance=ExtResource("8_setup")]
+unique_name_in_owner = true
+visible = true
+
+[node name="IndexStatus" type="Label" parent="Layout" unique_id=4433079560]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+visible = false
+theme_override_colors/font_color = Color(0.62, 0.67, 0.74, 1)
+text = "Indexing Resource definitions…"
+vertical_alignment = 1
+
+[node name="MainSplit" type="HSplitContainer" parent="Layout" unique_id=262224723]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+theme_override_styles/split_bar_background = SubResource("StyleBoxLine_3wx5u")
+dragging_enabled = false
+dragger_visibility = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="Layout/MainSplit" unique_id=1618750940]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 4
+
+[node name="TypeList" parent="Layout/MainSplit/MarginContainer" unique_id=1762869912 instance=ExtResource("4_types")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Definitions" parent="Layout/MainSplit" unique_id=1821960918 instance=ExtResource("5_definitions")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+
+[node name="FolderDialog" type="FileDialog" parent="." unique_id=1463524444]
+unique_name_in_owner = true
+title = "Open a Directory"
+file_mode = 2
+
+[node name="ResourcePathDialog" type="FileDialog" parent="." unique_id=1463524445]
+unique_name_in_owner = true
+title = "Create Resource"
+filters = PackedStringArray("*.tres ; Godot Resource", "*.res ; Godot Resource")

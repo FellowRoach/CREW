@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://eq2y2wwsjnkb"]
+
+[ext_resource type="Script" uid="uid://bsttptqq5qh7c" path="res://examples_CREW/02-content-layers/demo/content_layers_demo.gd" id="1_demo"]
+
+[node name="ContentLayersDemo" type="Control" unique_id=1154030960]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_demo")
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=56275875]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = 24.0
+offset_right = -32.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Content" type="VBoxContainer" parent="Margin" unique_id=613382993]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Margin/Content" unique_id=1026466699]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Example 02 · Content layers"
+
+[node name="Description" type="Label" parent="Margin/Content" unique_id=360445379]
+layout_mode = 2
+text = "A JSON package changes a duplicated Resource in memory. The authored file remains the source of truth."
+autowrap_mode = 2
+
+[node name="Comparison" type="HBoxContainer" parent="Margin/Content" unique_id=540073881]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="AuthoredPanel" type="PanelContainer" parent="Margin/Content/Comparison" unique_id=924696664]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Content" type="VBoxContainer" parent="Margin/Content/Comparison/AuthoredPanel" unique_id=933764241]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Heading" type="Label" parent="Margin/Content/Comparison/AuthoredPanel/Content" unique_id=576505634]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Authored Resource"
+
+[node name="File" type="Label" parent="Margin/Content/Comparison/AuthoredPanel/Content" unique_id=95187692]
+layout_mode = 2
+text = "content/items/iron_sword.tres"
+
+[node name="Authored" type="Label" parent="Margin/Content/Comparison/AuthoredPanel/Content" unique_id=2074401404]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+text = "Loading…"
+autowrap_mode = 2
+
+[node name="ResolvedPanel" type="PanelContainer" parent="Margin/Content/Comparison" unique_id=2063819131]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Content" type="VBoxContainer" parent="Margin/Content/Comparison/ResolvedPanel" unique_id=75296618]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Heading" type="Label" parent="Margin/Content/Comparison/ResolvedPanel/Content" unique_id=1511903382]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Resolved catalog view"
+
+[node name="File" type="Label" parent="Margin/Content/Comparison/ResolvedPanel/Content" unique_id=635686442]
+layout_mode = 2
+text = "in memory · not saved"
+
+[node name="Resolved" type="Label" parent="Margin/Content/Comparison/ResolvedPanel/Content" unique_id=590589470]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+text = "Loading…"
+autowrap_mode = 2
+
+[node name="PackagePanel" type="PanelContainer" parent="Margin/Content" unique_id=207727026]
+layout_mode = 2
+
+[node name="Content" type="VBoxContainer" parent="Margin/Content/PackagePanel" unique_id=1611425639]
+layout_mode = 2
+
+[node name="Heading" type="Label" parent="Margin/Content/PackagePanel/Content" unique_id=869494805]
+layout_mode = 2
+text = "Package"
+
+[node name="Package" type="Label" parent="Margin/Content/PackagePanel/Content" unique_id=1065120086]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Loading…"
+
+[node name="Status" type="Label" parent="Margin/Content" unique_id=220370680]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Loading…"
+autowrap_mode = 2

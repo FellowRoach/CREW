@@ -1,0 +1,4 @@
+class_name CREWSqlParseResult
+extends CREWOperationResult
+
+var statement: CREWSqlStatement

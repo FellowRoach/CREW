@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CREWExampleCanvasCard" format=3 uid="uid://t1ro72my8ply"]
+
+[ext_resource type="Script" uid="uid://cyhea0h3qoq5g" path="res://examples_CREW/03-custom-patch-handlers/definitions/crew_example_canvas_card.gd" id="1_card"]
+[ext_resource type="Texture2D" uid="uid://cb4drv1qi84pt" path="res://examples_CREW/assets/apollo-extended.png" id="2_texture"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_card"]
+diffuse_texture = ExtResource("2_texture")
+
+[resource]
+script = ExtResource("1_card")
+id = &"canvas_icon"
+icon = SubResource("CanvasTexture_card")
+description = "A composed asset used to demonstrate a game-owned patch handler."

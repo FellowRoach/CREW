@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://dmkr7yb6kghsv"]
+
+[ext_resource type="Script" uid="uid://boohfvfu0xow1" path="res://addons/crew/editor/shared/where_expression/where_expression_editor.gd" id="1_editor"]
+[ext_resource type="PackedScene" path="res://addons/crew/editor/shared/where_expression/where_expression_group.tscn" id="2_group"]
+
+[node name="WhereExpressionEditor" type="VBoxContainer" unique_id=826171465]
+theme_override_constants/separation = 4
+script = ExtResource("1_editor")
+
+[node name="Header" type="HBoxContainer" parent="." unique_id=1063949408]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="UseWhere" type="CheckButton" parent="Header" unique_id=668330659]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Enable a typed condition over the selected Resource type.
+
+Pick property → operator → value"
+text = "WHERE"
+
+[node name="HeaderSummary" type="Label" parent="Header" unique_id=1934127297]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "The condition is evaluated against the loaded projection rows."
+theme_override_colors/font_color = Color(0.62, 0.67, 0.74, 1)
+text = "All loaded definitions"
+text_overrun_behavior = 3
+
+[node name="Actions" type="MenuButton" parent="Header" unique_id=329786112]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(28, 0)
+layout_mode = 2
+tooltip_text = "Copy or paste this WHERE layout"
+text = "⋮"
+
+[node name="ExpressionBody" type="VBoxContainer" parent="." unique_id=927353597]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="RootGroup" parent="ExpressionBody" unique_id=1760215441 instance=ExtResource("2_group")]
+unique_name_in_owner = true
+
+[node name="ValidationStatus" type="Label" parent="." unique_id=555102315]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.4, 0.4, 1)
+autowrap_mode = 2

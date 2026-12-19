@@ -1,0 +1,15 @@
+class_name CREWQueryGraphDeleteNode
+extends RefCounted
+## Frontend-owned description of one DELETE operation.
+
+var database_name: StringName
+var table_name: StringName
+var predicate: CREWQueryExpression
+
+
+func _init(
+		database: StringName = &"",
+		table: StringName = &"",
+) -> void:
+	database_name = database
+	table_name = table

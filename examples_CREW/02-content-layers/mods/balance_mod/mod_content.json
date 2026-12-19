@@ -1,0 +1,24 @@
+{
+  "mod_id": "balance_mod",
+  "priority": 10,
+  "patches": [
+	{
+	  "target": {
+		"collection": "items",
+		"id": "sword"
+	  },
+	  "operations": [
+		{
+		  "op": "set",
+		  "path": "display_name",
+		  "value": "Modded Iron Sword"
+		},
+		{
+		  "op": "set",
+		  "path": "price",
+		  "value": 85
+		}
+	  ]
+	}
+  ]
+}

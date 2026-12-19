@@ -1,0 +1,23 @@
+{
+  "mod_id": "texture_mod",
+  "priority": 10,
+  "patches": [
+	{
+	  "target": {
+		"collection": "cards",
+		"id": "canvas_icon"
+	  },
+	  "operations": [
+		{
+		  "op": "custom",
+		  "kind": "replace_icon_region",
+		  "path": "icon",
+		  "value": {
+			"texture": "res://examples_CREW/assets/apollo-extended.png",
+			"region": [0, 0, 2, 2]
+		  }
+		}
+	  ]
+	}
+  ]
+}

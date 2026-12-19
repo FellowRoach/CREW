@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CREWExampleUpgrade" format=3 uid="uid://bpko4lwy20d0q"]
+
+[ext_resource type="Script" uid="uid://b8whneykmsde" path="res://examples_CREW/01-workbench/definitions/crew_example_upgrade.gd" id="1_upgrade"]
+[ext_resource type="Texture2D" uid="uid://cb4drv1qi84pt" path="res://examples_CREW/assets/apollo-extended.png" id="2_icon"]
+[ext_resource type="Script" uid="uid://ds3lnb3obk36p" path="res://examples_CREW/01-workbench/definitions/crew_example_modifier.gd" id="3_modifier"]
+
+[sub_resource type="Resource" id="Resource_modifier"]
+script = ExtResource("3_modifier")
+kind = &"damage"
+amount = 25.0
+target = &"single_target"
+
+[resource]
+script = ExtResource("1_upgrade")
+id = &"flame_edge"
+display_name = &"Flame Edge"
+cost = 120
+enabled = false
+icon = ExtResource("2_icon")
+tags = Array[StringName]([&"weapon", &"fire"])
+modifier = SubResource("Resource_modifier")

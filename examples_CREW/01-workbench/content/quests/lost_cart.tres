@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CREWExampleQuest" format=3 uid="uid://c3wlostcart01"]
+
+[ext_resource type="Script" uid="uid://dx16560ww8744" path="res://examples_CREW/01-workbench/definitions/crew_example_quest.gd" id="1_quest"]
+[ext_resource type="Resource" uid="uid://cbtbqay12pvpq" path="res://examples_CREW/01-workbench/content/upgrades/frost_guard.tres" id="2_upgrade"]
+
+[resource]
+script = ExtResource("1_quest")
+id = &"lost_cart"
+title = &"Lost Cart"
+summary = "Find the merchant's cart before nightfall."
+recommended_level = 4
+repeatable = false
+rewards = Array[StringName]([&"frost_guard"])
+featured_upgrade = ExtResource("2_upgrade")
+reward_upgrade_id = &"frost_guard"

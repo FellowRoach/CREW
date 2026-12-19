@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="CREWProjectConfiguration" format=3 uid="uid://calufwxm6ojiy"]
+
+[ext_resource type="Script" uid="uid://b1gmgmxmkd0im" path="res://addons/crew/core/configuration/crew_resource_library_definition.gd" id="1_2vgfv"]
+[ext_resource type="Script" uid="uid://6aigko465juu" path="res://addons/crew/core/configuration/crew_project_configuration.gd" id="1_vw5g6"]
+
+[resource]
+script = ExtResource("1_vw5g6")
+enabled_features = PackedStringArray("core.workbench", "core.query", "source.resource")
+resource_source_root = "res://examples_CREW/01-workbench"

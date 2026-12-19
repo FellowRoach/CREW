@@ -1,0 +1,212 @@
+[gd_scene format=3 uid="uid://c3cd05yvxg4eg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+bg_color = Color(0.105, 0.105, 0.105, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.2, 0.2, 0.2, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_code"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.055, 0.055, 0.055, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.16, 0.16, 0.16, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="DocsPanel" type="ScrollContainer" unique_id=290671235]
+custom_minimum_size = Vector2(0, 260)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=820282897]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Content" type="VBoxContainer" parent="MarginContainer" unique_id=1919899836]
+custom_minimum_size = Vector2(720, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="Header" type="VBoxContainer" parent="MarginContainer/Content" unique_id=197188002]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Title" type="Label" parent="MarginContainer/Content/Header" unique_id=381143336]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "CREW Docs"
+
+[node name="LinkButton" type="LinkButton" parent="MarginContainer/Content/Header" unique_id=1235882250]
+layout_mode = 2
+text = "Online Docs"
+underline = 1
+
+[node name="Subtitle" type="Label" parent="MarginContainer/Content/Header" unique_id=1238751274]
+modulate = Color(0.72, 0.72, 0.72, 1)
+layout_mode = 2
+text = "Content Resource Editing Workbench · a quick guide to the workflow"
+
+[node name="QuickStart" type="PanelContainer" parent="MarginContainer/Content" unique_id=1228883676]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="Margin" type="MarginContainer" parent="MarginContainer/Content/QuickStart" unique_id=62688557]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="Body" type="VBoxContainer" parent="MarginContainer/Content/QuickStart/Margin" unique_id=1285265292]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Heading" type="Label" parent="MarginContainer/Content/QuickStart/Margin/Body" unique_id=1832145923]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Start here"
+
+[node name="Text" type="Label" parent="MarginContainer/Content/QuickStart/Margin/Body" unique_id=1704578194]
+layout_mode = 2
+text = "Define a custom Resource, choose its content folder in Sources, select a reflected Resource type, and inspect the rows. CREW never replaces Godot's Resource or Inspector workflow."
+autowrap_mode = 2
+
+[node name="Steps" type="Label" parent="MarginContainer/Content/QuickStart/Margin/Body" unique_id=1563756124]
+modulate = Color(0.82, 0.82, 0.82, 1)
+layout_mode = 2
+text = "1  Resource script is the schema
+2  Metadata adds explicit semantics such as identity or relationships
+3  Resources tab projects files into a searchable table
+4  Enter or double-click opens the native Inspector"
+autowrap_mode = 2
+
+[node name="Definition" type="PanelContainer" parent="MarginContainer/Content" unique_id=2090463151]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="Margin" type="MarginContainer" parent="MarginContainer/Content/Definition" unique_id=2123131822]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="Body" type="VBoxContainer" parent="MarginContainer/Content/Definition/Margin" unique_id=726199215]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Heading" type="Label" parent="MarginContainer/Content/Definition/Margin/Body" unique_id=1415273733]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "A minimal definition"
+
+[node name="Explanation" type="Label" parent="MarginContainer/Content/Definition/Margin/Body" unique_id=680745170]
+layout_mode = 2
+text = "Use ordinary exported Godot properties. Add metadata only when CREW needs a meaning that cannot be inferred safely."
+autowrap_mode = 2
+
+[node name="Code" type="RichTextLabel" parent="MarginContainer/Content/Definition/Margin/Body" unique_id=1547429829]
+custom_minimum_size = Vector2(0, 108)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_code")
+bbcode_enabled = true
+text = "[code]@tool
+class_name ItemDefinition
+extends Resource
+
+@export var id: StringName
+@export var price: int = 0[/code]"
+fit_content = true
+scroll_active = false
+
+[node name="Runtime" type="PanelContainer" parent="MarginContainer/Content" unique_id=1942586326]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="Margin" type="MarginContainer" parent="MarginContainer/Content/Runtime" unique_id=330747854]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="Body" type="VBoxContainer" parent="MarginContainer/Content/Runtime/Margin" unique_id=1308943684]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Heading" type="Label" parent="MarginContainer/Content/Runtime/Margin/Body" unique_id=592869060]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Use the same Resources at runtime"
+
+[node name="Explanation" type="Label" parent="MarginContainer/Content/Runtime/Margin/Body" unique_id=79240733]
+layout_mode = 2
+text = "Construct a repository or domain library only when the game needs query convenience. CREW does not install an autoload or own save data."
+autowrap_mode = 2
+
+[node name="Code" type="RichTextLabel" parent="MarginContainer/Content/Runtime/Margin/Body" unique_id=1283553044]
+custom_minimum_size = Vector2(0, 78)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_code")
+bbcode_enabled = true
+text = "[code]var items := repository.collection(ItemDefinition)
+var page := items.where_column(&\"price\").less_than(100).page(0, 25).all()[/code]"
+fit_content = true
+scroll_active = false
+
+[node name="Shortcuts" type="PanelContainer" parent="MarginContainer/Content" unique_id=333248174]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="Margin" type="MarginContainer" parent="MarginContainer/Content/Shortcuts" unique_id=1442868329]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="Body" type="VBoxContainer" parent="MarginContainer/Content/Shortcuts/Margin" unique_id=1825609776]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Heading" type="Label" parent="MarginContainer/Content/Shortcuts/Margin/Body" unique_id=596532370]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Useful interactions"
+
+[node name="Text" type="Label" parent="MarginContainer/Content/Shortcuts/Margin/Body" unique_id=1460287557]
+modulate = Color(0.82, 0.82, 0.82, 1)
+layout_mode = 2
+text = "Enter / double-click   Focus the matching native Inspector property
+F2   Select the source file in Godot's FileSystem dock
+Ctrl+Shift+Up/Down   Move between Resource types
+# header   Choose visible columns
+Logs   Review diagnostics and operation activity"
+autowrap_mode = 2

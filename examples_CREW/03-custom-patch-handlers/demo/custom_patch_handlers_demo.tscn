@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://bwu37ayeskqbv"]
+
+[ext_resource type="Script" uid="uid://oe6ujxbstgds" path="res://examples_CREW/03-custom-patch-handlers/demo/custom_patch_handlers_demo.gd" id="1_demo"]
+
+[node name="CustomPatchHandlersDemo" type="Control" unique_id=724665476]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_demo")
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=234279954]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = 24.0
+offset_right = -32.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Content" type="VBoxContainer" parent="Margin" unique_id=1000339028]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Margin/Content" unique_id=383893341]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Example 03 · Custom patch handler"
+
+[node name="Description" type="Label" parent="Margin/Content" unique_id=308925010]
+layout_mode = 2
+text = "A game-owned handler understands how to rebuild a composed CanvasTexture from a data-only patch."
+autowrap_mode = 2
+
+[node name="Comparison" type="HBoxContainer" parent="Margin/Content" unique_id=1641414971]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="AuthoredPanel" type="PanelContainer" parent="Margin/Content/Comparison" unique_id=702284298]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Content" type="VBoxContainer" parent="Margin/Content/Comparison/AuthoredPanel" unique_id=2014393984]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Heading" type="Label" parent="Margin/Content/Comparison/AuthoredPanel/Content" unique_id=1569482509]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Authored Resource"
+
+[node name="AuthoredPreview" type="TextureRect" parent="Margin/Content/Comparison/AuthoredPanel/Content" unique_id=2116958800]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(180, 180)
+layout_mode = 2
+size_flags_vertical = 3
+expand_mode = 2
+
+[node name="Authored" type="Label" parent="Margin/Content/Comparison/AuthoredPanel/Content" unique_id=1983475240]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Loading…"
+autowrap_mode = 2
+
+[node name="ResolvedPanel" type="PanelContainer" parent="Margin/Content/Comparison" unique_id=1815010562]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Content" type="VBoxContainer" parent="Margin/Content/Comparison/ResolvedPanel" unique_id=651091254]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Heading" type="Label" parent="Margin/Content/Comparison/ResolvedPanel/Content" unique_id=1038340038]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Resolved Resource"
+
+[node name="ResolvedPreview" type="TextureRect" parent="Margin/Content/Comparison/ResolvedPanel/Content" unique_id=704770158]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(180, 180)
+layout_mode = 2
+size_flags_vertical = 3
+expand_mode = 2
+
+[node name="Resolved" type="Label" parent="Margin/Content/Comparison/ResolvedPanel/Content" unique_id=1927762396]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Loading…"
+autowrap_mode = 2
+
+[node name="Status" type="Label" parent="Margin/Content" unique_id=362438407]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Loading…"
+autowrap_mode = 2

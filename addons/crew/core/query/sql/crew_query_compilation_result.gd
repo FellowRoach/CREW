@@ -1,0 +1,4 @@
+class_name CREWQueryCompilationResult
+extends CREWOperationResult
+
+var query: CREWQuerySpec

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://b3es3pwp8bwfw"]
+
+[ext_resource type="Script" uid="uid://dneb15porp76x" path="res://addons/crew/editor/pages/resources/where_filter/crew_resource_where_filter.gd" id="1_filter"]
+[ext_resource type="PackedScene" uid="uid://dmkr7yb6kghsv" path="res://addons/crew/editor/shared/where_expression/where_expression_editor.tscn" id="2_editor"]
+
+[node name="ResourceWhereFilter" type="VBoxContainer" unique_id=328858902]
+custom_minimum_size = Vector2(0, 36)
+theme_override_constants/separation = 4
+script = ExtResource("1_filter")
+
+[node name="WhereEditor" parent="." unique_id=79312817 instance=ExtResource("2_editor")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3

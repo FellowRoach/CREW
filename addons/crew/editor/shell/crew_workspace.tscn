@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://dwvdmxv5jk0gg"]
+
+[ext_resource type="Script" uid="uid://mghhf7ouiulu" path="res://addons/crew/editor/shell/crew_workspace.gd" id="1_workspace"]
+[ext_resource type="PackedScene" uid="uid://dt0x68rj51t28" path="res://addons/crew/editor/pages/logs/crew_logs_panel.tscn" id="2_logs"]
+[ext_resource type="PackedScene" path="res://addons/crew/editor/pages/docs/crew_docs_panel.tscn" id="3_docs"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_l8tq2"]
+color = Color(0, 0, 0, 0.26666668)
+grow_begin = -6.0
+grow_end = -6.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_01cqs"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l8tq2"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0.6)
+border_width_left = 1
+border_width_right = 1
+border_color = Color(0.175, 0.175, 0.175, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nti0u"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0.6)
+border_width_left = 1
+border_width_right = 1
+border_color = Color(0.175, 0.175, 0.175, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_detail = 1
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_01cqs"]
+grow_begin = -6.0
+grow_end = -6.0
+
+[node name="CREWWorkspace" type="Control" unique_id=835347221]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_workspace")
+
+[node name="Layout" type="VBoxContainer" parent="." unique_id=1555446306]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="DocumentTabs" type="TabBar" parent="Layout" unique_id=548408964]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+theme_override_styles/tab_unselected = SubResource("StyleBoxFlat_01cqs")
+theme_override_styles/tab_hovered = SubResource("StyleBoxFlat_l8tq2")
+theme_override_styles/tab_selected = SubResource("StyleBoxFlat_nti0u")
+current_tab = 0
+tab_count = 3
+tab_0/title = "Resources"
+tab_1/title = "Logs"
+tab_2/title = "Docs"
+
+[node name="HSeparator" type="HSeparator" parent="Layout" unique_id=340119575]
+layout_mode = 2
+theme_override_constants/separation = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_l8tq2")
+
+[node name="DocumentHost" type="Control" parent="Layout" unique_id=1531743038]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Logs" parent="Layout" unique_id=1056132327 instance=ExtResource("2_logs")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="Docs" parent="Layout" unique_id=1056132328 instance=ExtResource("3_docs")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
