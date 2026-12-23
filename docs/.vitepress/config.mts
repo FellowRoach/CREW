@@ -1,6 +1,6 @@
 import { defineConfig } from 'vitepress'
 
-const githubRepository = process.env.GITHUB_REPOSITORY ?? 'joaofranciscoguarda/GDSQL-spin-off'
+const githubRepository = process.env.GITHUB_REPOSITORY ?? 'FellowRoach/CREW'
 const [githubOwner, githubName] = githubRepository.split('/')
 
 export default defineConfig({

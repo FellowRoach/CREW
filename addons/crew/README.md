@@ -18,7 +18,7 @@ rules, and validation expectations.
 [`ABOUTME.md`](ABOUTME.md) is the short installed-package description. The
 complete online guide is available at:
 
-<https://joaofranciscoguarda.github.io/CREW/>
+<https://fellowroach.github.io/CREW/>
 
 ## Basic workflow
 

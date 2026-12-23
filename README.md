@@ -11,7 +11,7 @@ Author, inspect, query, validate, and organize game content using the Godot
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Release: 0.9.x](https://img.shields.io/badge/release-0.9.x-f59e0b)](docs/guide/compatibility.md)
 
-[Documentation](https://joaofranciscoguarda.github.io/GDSQL-spin-off/) ·
+[Documentation](https://fellowroach.github.io/CREW/) ·
 [Getting started](docs/guide/getting-started.md) ·
 [Examples](examples_CREW/README.md) ·
 [Roadmap](docs/development-roadmap.md)

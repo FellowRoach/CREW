@@ -18,4 +18,4 @@ executable mod loader. It provides editor and runtime
 building blocks over ordinary Godot Resources; the game remains in control of
 runtime lifecycle and content policy.
 
-Documentation: <https://joaofranciscoguarda.github.io/GDSQL-spin-off/>
+Documentation: <https://fellowroach.github.io/CREW/>

@@ -55,7 +55,7 @@ facade.
 `MyIconPatchHandler` decides whether it accepts `custom_kind`, validates its
 payload, loads assets through `context`, and changes the resolved Resource.
 Handlers are explicit game code: CREW never discovers them or executes code
-from a package. See the [public example](https://github.com/joaofranciscoguarda/CREW-spin-off/tree/main/examples_CREW/03-custom-patch-handlers)
+from a package. See the [public example](https://github.com/FellowRoach/CREW/tree/main/examples_CREW/03-custom-patch-handlers)
 for the API shape. The public `res://examples_CREW/03-custom-patch-handlers`
 fixture provides a
 composed `CanvasTexture` case for local screenshots and manual verification.
