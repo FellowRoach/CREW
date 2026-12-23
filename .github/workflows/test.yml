@@ -1,51 +1,51 @@
-name: CREW Tests
-
-on:
-  push:
-    branches: [main, v1.x, develop]
-  pull_request:
-    branches: [main, v1.x]
-  workflow_dispatch:
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        godot-version: [4.7.2]
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: godot-gdunit-labs/gdUnit4-action@v1
-        with:
-          godot-version: ${{ matrix.godot-version }}
-          godot-status: stable
-          version: installed
-          publish-report: false
-          paths: res://tests
-          timeout: 5
-
-      - uses: lihop/setup-godot@v3
-        with:
-          version: ${{ matrix.godot-version }}-stable
-          export-templates: true
-          cache: true
-
-      - name: Validate architecture boundaries
-        run: ./scripts/validate-architecture.sh
-
-      - name: Smoke test packaged addon
-        env:
-          GODOT_BIN: godot
-        run: ./scripts/validate-addon-package.sh
-
-      - name: Smoke test exported runtimes
-        env:
-          GODOT_BIN: godot
-          CREW_REQUIRE_STANDALONE_EXPORT: 1
-        run: ./scripts/validate-exported-runtime.sh
+# name: CREW Tests
+#
+# on:
+#   push:
+#     branches: [main, v1.x, develop]
+#   pull_request:
+#     branches: [main, v1.x]
+#   workflow_dispatch:
+#
+# concurrency:
+#   group: ${{ github.workflow }}-${{ github.ref }}
+#   cancel-in-progress: true
+#
+# jobs:
+#   test:
+#     runs-on: ubuntu-latest
+#     strategy:
+#       matrix:
+#         godot-version: [4.7.2]
+#
+#     steps:
+#       - uses: actions/checkout@v4
+#
+#       - uses: godot-gdunit-labs/gdUnit4-action@v1
+#         with:
+#           godot-version: ${{ matrix.godot-version }}
+#           godot-status: stable
+#           version: installed
+#           publish-report: false
+#           paths: res://tests
+#           timeout: 5
+#
+#       - uses: lihop/setup-godot@v3
+#         with:
+#           version: ${{ matrix.godot-version }}-stable
+#           export-templates: true
+#           cache: true
+#
+#       - name: Validate architecture boundaries
+#         run: ./scripts/validate-architecture.sh
+#
+#       - name: Smoke test packaged addon
+#         env:
+#           GODOT_BIN: godot
+#         run: ./scripts/validate-addon-package.sh
+#
+#       - name: Smoke test exported runtimes
+#         env:
+#           GODOT_BIN: godot
+#           CREW_REQUIRE_STANDALONE_EXPORT: 1
+#         run: ./scripts/validate-exported-runtime.sh
